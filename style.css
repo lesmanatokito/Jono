@@ -1,0 +1,351 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blush:   #f7c5d0;
+  --rose:    #e07b92;
+  --deep:    #7b3f60;
+  --cream:   #fdf6ef;
+  --gold:    #d4a050;
+  --sage:    #8aab7e;
+  --sky:     #1a1030;
+  --text:    #4a2040;
+  --soft:    #c7879d;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #2a1545 0%, #0e0820 60%, #05030f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* ── Stars ── */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle var(--d) ease-in-out infinite alternate;
+  opacity: 0;
+}
+@keyframes twinkle {
+  0%   { opacity: 0.1; transform: scale(0.8); }
+  100% { opacity: 0.9; transform: scale(1.2); }
+}
+
+/* ── Fireflies ── */
+.fireflies { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.fly {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #ffe87a;
+  box-shadow: 0 0 6px 2px #ffe87a80;
+  animation: drift var(--d) ease-in-out infinite alternate;
+  opacity: 0;
+}
+@keyframes drift {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  30%  { opacity: 0.8; }
+  70%  { opacity: 0.5; }
+  100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+}
+
+/* ── Card ── */
+.card-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card {
+  background: linear-gradient(165deg, #fff8f2 0%, #fce8ef 50%, #f7f0fb 100%);
+  border-radius: 2.4rem;
+  border: 1.5px solid #e8c8d4;
+  box-shadow:
+    0 0 0 6px #ffffff18,
+    0 0 40px #c06080a0,
+    0 30px 60px #0e082080;
+  overflow: hidden;
+  animation: cardIn 1s cubic-bezier(0.22,1,0.36,1) forwards;
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+}
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Card Top ── */
+.card-top {
+  background: linear-gradient(135deg, #2a0f3a 0%, #4a1a5c 60%, #6b2a70 100%);
+  padding: 2rem 1.5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-top::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 32px;
+  background: #fff8f2;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.moon {
+  width: 60px; height: 60px;
+  background: radial-gradient(circle at 35% 35%, #fff9d6, #f0c060);
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 20px #f0c06060, 0 0 40px #f0c06030;
+  animation: moonGlow 3s ease-in-out infinite alternate;
+}
+@keyframes moonGlow {
+  0%  { box-shadow: 0 0 20px #f0c06060, 0 0 40px #f0c06030; }
+  100%{ box-shadow: 0 0 30px #f0c06090, 0 0 60px #f0c06060; }
+}
+
+.flower-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+.flower-row span {
+  font-size: 1.4rem;
+  animation: floatFlower var(--d) ease-in-out infinite alternate;
+}
+@keyframes floatFlower {
+  0%  { transform: translateY(0) rotate(-5deg); }
+  100%{ transform: translateY(-6px) rotate(5deg); }
+}
+
+.subtitle {
+  color: #e8bfd0;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 300;
+  margin-top: 0.5rem;
+}
+
+/* ── Card Body ── */
+.card-body {
+  padding: 1.8rem 1.6rem 1.2rem;
+  text-align: center;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  color: var(--deep);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.title em {
+  color: var(--rose);
+  font-style: italic;
+  display: block;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+.divider .line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--soft), transparent);
+}
+.divider .leaf { font-size: 0.9rem; }
+
+.message {
+  font-size: clamp(0.82rem, 3vw, 0.95rem);
+  line-height: 1.85;
+  color: #5a3050;
+  font-weight: 400;
+  padding: 0 0.3rem;
+  min-height: 4em;
+}
+
+/* ── Cake ── */
+.cake-wrap {
+  margin: 1.4rem auto 0.6rem;
+  display: flex;
+  justify-content: center;
+}
+.cake {
+  position: relative;
+  width: 90px;
+  animation: cakeBob 2.5s ease-in-out infinite alternate;
+}
+@keyframes cakeBob {
+  0%  { transform: translateY(0); }
+  100%{ transform: translateY(-6px); }
+}
+
+.flames {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  height: 28px;
+  align-items: flex-end;
+}
+.flame {
+  width: 10px; height: 22px;
+  background: linear-gradient(to top, #ff9c00, #ffdf00, #fff8a0);
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  transform-origin: bottom center;
+  animation: flicker 0.4s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px #ff990080;
+}
+.flame:nth-child(2) { height: 26px; animation-delay: 0.1s; }
+.flame:nth-child(3) { height: 20px; animation-delay: 0.2s; }
+@keyframes flicker {
+  0%  { transform: scaleX(1) skewX(-5deg); }
+  100%{ transform: scaleX(0.85) skewX(5deg); }
+}
+
+.cake-top {
+  background: linear-gradient(to right, #f7a8b8, #f4c5d0);
+  height: 22px;
+  border-radius: 8px 8px 0 0;
+  border: 1.5px solid #e08098;
+  position: relative;
+}
+.cake-top::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 8px,
+    #fff6 8px, #fff6 10px
+  );
+  border-radius: 4px;
+}
+.cake-mid {
+  background: linear-gradient(to right, #e8c8d8, #f0d8e8);
+  height: 26px;
+  border-left: 1.5px solid #d0a0b8;
+  border-right: 1.5px solid #d0a0b8;
+  position: relative;
+}
+.cake-mid::after {
+  content: '🌸 🌸 🌸';
+  font-size: 10px;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.cake-bot {
+  background: linear-gradient(to right, #d4a0b8, #e8b8c8);
+  height: 28px;
+  border-radius: 0 0 10px 10px;
+  border: 1.5px solid #c09080;
+}
+
+/* ── Blow Button ── */
+.blow-btn {
+  display: inline-block;
+  margin: 0.8rem auto 0.5rem;
+  padding: 0.55rem 1.4rem;
+  background: linear-gradient(135deg, #7b3f60, #c06080);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 14px #c0608050;
+}
+.blow-btn:active { transform: scale(0.95); }
+.blow-btn:hover  { box-shadow: 0 6px 20px #c0608080; }
+.blow-btn.hidden { display: none; }
+
+.wish {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rose);
+  font-size: 1.05rem;
+  margin-top: 0.6rem;
+  min-height: 1.6em;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.wish.show { opacity: 1; }
+
+/* ── Card Footer ── */
+.card-footer {
+  background: linear-gradient(to bottom, #fce8ef, #f7e0ea);
+  border-top: 1px dashed #e0a8b8;
+  padding: 1.2rem 1.5rem 1.5rem;
+  text-align: center;
+}
+.from {
+  font-size: 0.82rem;
+  color: #7b3f60;
+  line-height: 1.6;
+}
+.from strong { font-weight: 600; color: var(--rose); }
+
+.petal-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+.petal-row span {
+  font-size: 1rem;
+  animation: spin var(--d) linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  0%  { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100%{ transform: rotate(360deg) scale(1); }
+}
+
+/* ── Confetti ── */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  top: -10px;
+  opacity: 0;
+  animation: fall var(--d) var(--delay) ease-in forwards;
+}
+@keyframes fall {
+  0%   { opacity: 1; transform: translateX(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateX(var(--dx)) translateY(110vh) rotate(var(--r)); }
+}
